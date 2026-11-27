@@ -145,7 +145,10 @@ static void rv_edge_stats_remove(void)
 	rv_this_stats_file = NULL;
 }
 
-/* A zero timestamp marks resets, which can run on a different CPU. */
+/*
+ * A zero timestamp marks an unknown entry time: resets can run on a different
+ * CPU, and da_handle_start_run_event() starts in a state entered earlier.
+ */
 #define da_state_entered(s)	da_state_pack((s), local_clock())
 
 static __always_inline void
