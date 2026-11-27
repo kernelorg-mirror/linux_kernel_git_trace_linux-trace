@@ -21,6 +21,13 @@
 #include <linux/list.h>
 #include <linux/types.h>
 
+/* Edge statistics pack the state and its entry timestamp into one word. */
+#ifdef CONFIG_RV_EDGE_STAT
+typedef unsigned long da_state_t;
+#else
+typedef unsigned int da_state_t;
+#endif
+
 /*
  * Deterministic automaton per-object variables.
  */
