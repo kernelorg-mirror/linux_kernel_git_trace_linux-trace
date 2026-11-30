@@ -18,6 +18,7 @@ config DA_MON_EVENTS_ID
 
 config LTL_MON_EVENTS_ID
 	select RV_MON_EVENTS
+	select RV_LTL_MONITOR
 	bool
 
 config RV_LTL_MONITOR
